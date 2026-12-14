@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172033">
+<meta name="description" content="Ahmed & Hanin Wedding Invitation — August 10, 2027">
+<title>Ahmed & Hanin — Wedding Boarding Pass</title>
+
+<style>
+:root {
+  --ink: #172033;
+  --muted: #6b7280;
+  --gold: #c9a227;
+  --soft: #f6f3ec;
+  --line: #d9d4c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, #fff7df 0, transparent 40%),
+    radial-gradient(circle at bottom right, #dff7f4 0, transparent 45%),
+    linear-gradient(135deg, #f8f5ee, #eef7f5);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.ticket {
+  width: min(960px, 100%);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(23,32,51,.18);
+  overflow: hidden;
+  border: 1px solid rgba(201,162,39,.35);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  background: linear-gradient(90deg,#172033,#24324f);
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.plane {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #172033;
+  font-size: 18px;
+}
+
+.flight {
+  text-align: right;
+  font-size: 13px;
+  color: #e8e1cc;
+  letter-spacing: .08em;
+}
+
+.flight strong {
+  color: white;
+  font-size: 16px;
+  display: block;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+}
+
+.content {
+  padding: 30px 34px 26px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(30px,5vw,52px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+
+.sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: 22px;
+}
+
+.city {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.small {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.arrow {
+  font-size: 22px;
+  color: var(--gold);
+  padding: 0 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px 24px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.countdown-wrap {
+  margin-top: 26px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--soft);
+  border: 1px solid #ece6d8;
+}
+
+.countdown-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+}
+
+.timebox {
+  background: white;
+  border: 1px solid #e8e1d2;
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.timebox b {
+  display: block;
+  font-size: clamp(22px,4vw,34px);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.timebox span {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: white;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.stub {
+  border-left: 2px dashed var(--line);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(180deg,#fffdf7,#fbf8ef);
+}
+
+.stub .big {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.gate {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  margin-top: 4px;
+}
+
+.date {
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+.barcode {
+  height: 76px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #172033 0 2px,
+    transparent 2px 5px,
+    #172033 5px 6px,
+    transparent 6px 10px,
+    #172033 10px 13px,
+    transparent 13px 17px
+  );
+  opacity: .88;
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #8a8a8a;
+  padding: 16px;
+}
+
+@media(max-width:760px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .stub {
+    border-left: 0;
+    border-top: 2px dashed var(--line);
+  }
+
+  .content {
+    padding: 26px 22px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .top {
+    padding: 18px 20px;
+  }
+}
+
+@media(max-width:440px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  body {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="ticket">
+
+<header class="top">
+  <div class="brand">
+    <span class="plane">✈</span>
+    Boarding Pass
+  </div>
+
+  <div class="flight">
+    Flight
+    <strong>LOVE 1008</strong>
+  </div>
+</header>
+
+<section class="main">
+
+<div class="content">
+
+<div class="eyebrow">Wedding Edition</div>
+
+<h1>Ahmed &amp; Hanin</h1>
+
+<p class="sub">
+أحمد &amp; حنين — رحلة العمر تبدأ هنا ✨
+</p>
+
+<div class="route">
+  <div>
+    <div class="small">From</div>
+    <div class="city">Single Life</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <div style="text-align:right">
+    <div class="small">To</div>
+    <div class="city">Happily Ever After</div>
+  </div>
+</div>
+
+<div class="grid">
+
+<div>
+  <div class="label">Passengers</div>
+  <div class="value">Ahmed &amp; Hanin</div>
+</div>
+
+<div>
+  <div class="label">Date</div>
+  <div class="value">10 August 2027</div>
+</div>
+
+<div>
+  <div class="label">Venue</div>
+  <div class="value">Hilton 6 October</div>
+</div>
+
+<div>
+  <div class="label">Gate / Hall</div>
+  <div class="value">Hilton Hall — قاعة الهيلتون</div>
+</div>
+
+<div>
+  <div class="label">Boarding</div>
+  <div class="value">7:00 PM</div>
+</div>
+
+<div>
+  <div class="label">Landing</div>
+  <div class="value">12:00 AM</div>
+</div>
+
+</div>
+
+<div class="countdown-wrap">
+
+<div class="countdown-title">
+  <span>Countdown to Boarding</span>
+  <span id="status">Loading...</span>
+</div>
+
+<div class="countdown">
+
+<div class="timebox">
+  <b id="days">--</b>
+  <span>Days</span>
+</div>
+
+<div class="timebox">
+  <b id="hours">--</b>
+  <span>Hours</span>
+</div>
+
+<div class="timebox">
+  <b id="mins">--</b>
+  <span>Minutes</span>
+</div>
+
+<div class="timebox">
+  <b id="secs">--</b>
+  <span>Seconds</span>
+</div>
+
+</div>
+</div>
+
+<div class="actions">
+
+<a class="btn btn-primary"
+href="mailto:rsvp@ahmedhanin.wedding?subject=RSVP%20-%20Ahmed%20%26%20Hanin%20Wedding">
+RSVP Now
+</a>
+
+<a class="btn btn-secondary"
+href="mailto:wishes@ahmedhanin.wedding?subject=Wishes%20for%20Ahmed%20%26%20Hanin">
+Send Wishes
+</a>
+
+<a class="btn btn-secondary"
+href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ahmed%20%26%20Hanin%20Wedding&dates=20270810T160000Z/20270810T210000Z&details=Wedding%20of%20Ahmed%20%26%20Hanin&location=Hilton%206%20October%20-%20Hilton%20Hall"
+target="_blank" rel="noopener">
+Add to Calendar
+</a>
+
+</div>
+
+</div>
+
+<aside class="stub">
+
+<div>
+  <div class="big">Gate</div>
+  <div class="gate">Hilton Hall</div>
+  <div class="date">10.08.2027</div>
+</div>
+
+<div>
+  <div class="barcode"></div>
+
+  <div class="note">
+    Boarding starts 7:00 PM<br>
+    Landing 12:00 AM<br>
+    Hilton 6 October — قاعة الهيلتون
+  </div>
+</div>
+
+</aside>
+</section>
+
+<div class="footer">
+  Ahmed &amp; Hanin • Wedding Invitation • 2027
+</div>
+
+</main>
+
+<script>
+const target = new Date("2027-08-10T19:00:00+03:00").getTime();
+
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minsEl = document.getElementById("mins");
+const secsEl = document.getElementById("secs");
+const statusEl = document.getElementById("status");
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function tick() {
+  const diff = target - Date.now();
+
+  if (diff <= 0) {
+    daysEl.textContent = "00";
+    hoursEl.textContent = "00";
+    minsEl.textContent = "00";
+    secsEl.textContent = "00";
+    statusEl.textContent = "It's Wedding Day! 🎉";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  daysEl.textContent = pad(days);
+  hoursEl.textContent = pad(hours);
+  minsEl.textContent = pad(mins);
+  secsEl.textContent = pad(secs);
+
+  statusEl.textContent = "to go";
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
