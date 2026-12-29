@@ -1,0 +1,105 @@
+import os
+import requests
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+# إعدادات الاتصال بالـ LLM
+# يمكنك التبديل بين Ollama (محلي) أو Gemini API (سحابي) عبر متغير البيئة LLM_PROVIDER
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()  # "ollama" أو "gemini"
+
+# إعدادات Ollama (المحلي)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
+
+# إعدادات Gemini API (السحابي)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+
+def call_ollama(prompt: str, system_prompt: str = "") -> str:
+    """استدعاء نموذج محلي عبر Ollama"""
+    payload = {
+        "model": OLLAMA_MODEL,
+        "prompt": prompt,
+        "stream": False,
+    }
+    if system_prompt:
+        payload["system"] = system_prompt
+
+    response = requests.post(OLLAMA_URL, json=payload, timeout=120)
+    response.raise_for_status()
+    return response.json().get("response", "")
+
+
+def call_gemini(prompt: str, system_prompt: str = "") -> str:
+    """استدعاء Gemini API السحابي"""
+    if not GEMINI_API_KEY:
+        raise ValueError("يرجى ضبط متغير البيئة GEMINI_API_KEY أولاً.")
+
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}]
+    }
+    if system_prompt:
+        payload["system_instruction"] = {"parts": [{"text": system_prompt}]}
+
+    response = requests.post(url, json=payload, timeout=60)
+    response.raise_for_status()
+    data = response.json()
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+@app.route("/", methods=["GET"])
+def home():
+    """فحص حالة الـ API ومعرفة المزود والموديل النشط"""
+    active_model = OLLAMA_MODEL if LLM_PROVIDER == "ollama" else GEMINI_MODEL
+    return jsonify({
+        "status": "running",
+        "provider": LLM_PROVIDER,
+        "model": active_model,
+        "endpoints": {
+            "POST /api/chat": "إرسال prompt واستقبال رد الـ LLM"
+        }
+    }), 200
+
+
+@app.route("/api/chat", methods=["POST"])
+def chat():
+    """نقطة النهاية الرئيسية للتحدث مع الـ LLM"""
+    data = request.get_json()
+    if not data or not data.get("prompt"):
+        return jsonify({"error": "يجب إرسال حقل 'prompt' بصيغة JSON"}), 400
+
+    prompt = data["prompt"]
+    system_prompt = data.get("system", "")
+
+    try:
+        if LLM_PROVIDER == "gemini":
+            reply = call_gemini(prompt, system_prompt)
+            model_used = GEMINI_MODEL
+        else:
+            reply = call_ollama(prompt, system_prompt)
+            model_used = OLLAMA_MODEL
+
+        return jsonify({
+            "provider": LLM_PROVIDER,
+            "model": model_used,
+            "response": reply
+        }), 200
+
+    except requests.exceptions.ConnectionError:
+        return jsonify({
+            "error": "تعذر الاتصال بخادم الـ LLM. تأكد أن Ollama يعمل أو تحقق من الاتصال بالإنترنت."
+        }), 503
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    except Exception as e:
+        return jsonify({"error": f"حدث خطأ: {str(e)}"}), 500
+
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)
